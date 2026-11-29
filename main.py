@@ -172,7 +172,7 @@ def classify(t, v):
         if j is None or j == 0:
             return "spike_recovery", Tc[k0]
         return "spike_recovery", (T[j - 1] + T[j]) / 2
-    # ---- rise vs step: settled post level vs end level (skips the ramp) ----
+    # ---- rise vs step: late post-onset level vs early post-onset level ----
     post = M[k0:]
     qq = max(1, len(post) // 5)
     early_post = med(post[qq:2 * qq]) if len(post) >= 2 * qq else med(post[:qq])
